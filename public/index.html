@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-spotify-backup | @jmjlabs Library Archiver, Differ &amp; M3U8/CSV Vault</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-spotify-backup</h1>
+      </div>
+
+      <div class="controls">
+        <input id="token-input" type="password" placeholder="Spotify Bearer Token (or run Demo Harvest)" />
+        <button type="button" id="harvest-btn" class="btn-primary">Run Snapshot Harvest</button>
+        <label class="btn-outline file-btn">
+          Import Backup .json <input id="import-json-input" type="file" accept=".json" hidden />
+        </label>
+        <button type="button" id="export-json-btn" class="btn-outline">Export .json</button>
+        <button type="button" id="export-csv-btn" class="btn-outline">Export .csv</button>
+        <button type="button" id="export-m3u-btn" class="btn-outline">Export .m3u8</button>
+      </div>
+    </header>
+
+    <section class="metrics-strip">
+      <div class="metric"><span>ACCOUNT</span><strong id="m-account">--</strong></div>
+      <div class="metric"><span>LIKED SONGS</span><strong id="m-liked">0</strong></div>
+      <div class="metric"><span>PLAYLISTS</span><strong id="m-playlists">0</strong></div>
+      <div class="metric"><span>SHA-256 DIGEST</span><strong id="m-hash">--</strong></div>
+    </section>
+
+    <div class="vault-grid">
+      <aside class="card">
+        <div class="card-title">SNAPSHOT HISTORY &amp; DRIFT DIFFER</div>
+        <div id="snapshots-list" class="snap-list"></div>
+        <button type="button" id="simulate-drift-btn" class="btn-outline" style="width:100%;margin-top:0.65rem">
+          Simulate Catalog Drift (+Add / -Delist Track)
+        </button>
+        <div id="diff-output" class="diff-box"></div>
+      </aside>
+
+      <main class="card">
+        <div class="filter-head">
+          <select id="collection-select" aria-label="Select Collection"></select>
+          <input id="track-filter" type="search" placeholder="Filter archived tracks or ISRC..." />
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Track</th>
+              <th>Artists</th>
+              <th>Album</th>
+              <th>ISRC</th>
+              <th>Added</th>
+            </tr>
+          </thead>
+          <tbody id="archive-tbody"></tbody>
+        </table>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
